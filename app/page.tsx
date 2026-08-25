@@ -1,0 +1,202 @@
+import Link from "next/link";
+import { workshops } from "./workshops/data";
+
+const providers = [
+  { name: "OpenAI Codex", mark: "CX", note: "AGENTS.md · skills · approvals" },
+  { name: "Claude Code", mark: "CL", note: "CLAUDE.md · skills · hooks" },
+  { name: "Antigravity / Gemini", mark: "AG", note: "GEMINI.md · skills · hooks" },
+  { name: "GitHub Copilot", mark: "GH", note: "instructions · skills · policies" },
+];
+
+const method = [
+  {
+    number: "01",
+    title: "Choose a mission",
+    text: "Start with an engineering outcome: modernize, customize, build, or govern.",
+  },
+  {
+    number: "02",
+    title: "Select one path",
+    text: "Use the coding assistant already available in your enterprise environment.",
+  },
+  {
+    number: "03",
+    title: "Work the evidence loop",
+    text: "Plan, make one bounded change, run checks, review the diff, and recover.",
+  },
+  {
+    number: "04",
+    title: "Carry it home",
+    text: "Turn the lesson into repository guidance, a skill, or a governed workflow.",
+  },
+];
+
+export default function Home() {
+  return (
+    <main>
+      <header className="site-header">
+        <Link className="brand" href="/" aria-label="Engineering Workshop Studio home">
+          <span className="brand-mark" aria-hidden="true">DY</span>
+          <span>
+            <strong>Engineering Workshop Studio</strong>
+            <small>by Deepak Yadav</small>
+          </span>
+        </Link>
+        <nav className="site-nav" aria-label="Primary navigation">
+          <a href="#workshops">Workshops</a>
+          <a href="#method">Method</a>
+          <a href="#facilitator">Facilitator</a>
+          <a className="nav-cta" href="#workshops">Start learning</a>
+        </nav>
+      </header>
+
+      <section className="hero shell">
+        <div className="hero-copy">
+          <div className="eyebrow"><span /> Open-source, hands-on enablement</div>
+          <h1>One engineering method.<br /><em>Four coding-agent paths.</em></h1>
+          <p>
+            Self-service workshops for enterprise engineers who want to move from
+            AI-assisted demos to safe, repeatable delivery in real repositories.
+          </p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#workshops">Explore workshops <span aria-hidden="true">↘</span></a>
+            <a className="button button-secondary" href="#method">See the learning method</a>
+          </div>
+          <div className="hero-proof" aria-label="Workshop qualities">
+            <span><b>4</b> provider paths</span>
+            <span><b>3</b> delivery formats</span>
+            <span><b>0</b> customer data published</span>
+          </div>
+        </div>
+        <div className="hero-console" aria-label="Workshop journey preview">
+          <div className="console-top">
+            <span className="console-status"><i /> WORKSHOP READY</span>
+            <span>MODERNIZATION / 01</span>
+          </div>
+          <div className="console-body">
+            <p className="console-label">YOUR MISSION</p>
+            <h2>Modernize an order-processing service</h2>
+            <p className="console-muted">Preserve observable behaviour while improving one bounded slice.</p>
+            <div className="console-route">
+              <span className="route-done">Assess</span>
+              <i />
+              <span className="route-active">Plan</span>
+              <i />
+              <span>Build</span>
+              <i />
+              <span>Prove</span>
+            </div>
+            <div className="console-agent">
+              <div>
+                <small>SELECTED PATH</small>
+                <strong>Codex</strong>
+              </div>
+              <code>AGENTS.md</code>
+            </div>
+            <div className="console-evidence">
+              <span>✓ Characterization tests</span>
+              <span>✓ Reviewer-ready plan</span>
+              <span className="pending">○ Verified change</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="provider-strip" aria-label="Supported coding assistants">
+        <div className="shell provider-strip-inner">
+          <p>Choose the path your team already uses</p>
+          <div className="provider-logos">
+            {providers.map((provider) => (
+              <div className="provider-logo" key={provider.name}>
+                <span>{provider.mark}</span>
+                <div><strong>{provider.name}</strong><small>{provider.note}</small></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section shell" id="workshops">
+        <div className="section-heading split-heading">
+          <div>
+            <div className="eyebrow"><span /> Workshop catalogue</div>
+            <h2>Start with the job to be done.</h2>
+          </div>
+          <p>Every journey teaches the same disciplined loop, then translates it into the native surfaces of your selected coding assistant.</p>
+        </div>
+        <div className="workshop-grid">
+          {workshops.map((workshop, index) => (
+            <article className={`workshop-card ${index === 0 ? "workshop-card-featured" : ""}`} key={workshop.slug}>
+              <div className="card-topline">
+                <span className={`status-pill ${workshop.release === "Available now" ? "status-live" : ""}`}>{workshop.release}</span>
+                <span>{workshop.duration}</span>
+              </div>
+              <p className="card-kicker">{workshop.kicker}</p>
+              <h3>{workshop.title}</h3>
+              <p>{workshop.summary}</p>
+              <div className="tag-row">
+                {workshop.tags.map((tag) => <span key={tag}>{tag}</span>)}
+              </div>
+              <Link className="card-link" href={`/workshops/${workshop.slug}`}>
+                Open workshop <span aria-hidden="true">↗</span>
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="method-section" id="method">
+        <div className="shell">
+          <div className="section-heading method-heading">
+            <div className="eyebrow eyebrow-light"><span /> The shared method</div>
+            <h2>Portable practice.<br />Native execution.</h2>
+            <p>The learning objective and proof stay fixed. Only the provider-specific guidance, reusable surface, and safety controls change.</p>
+          </div>
+          <div className="method-grid">
+            {method.map((item) => (
+              <article key={item.number}>
+                <span>{item.number}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section shell facilitator" id="facilitator">
+        <div className="facilitator-card">
+          <div className="facilitator-monogram" aria-hidden="true"><span>DY</span></div>
+          <div className="facilitator-copy">
+            <div className="eyebrow"><span /> Your facilitator</div>
+            <h2>Deepak Yadav</h2>
+            <p className="facilitator-role">GenAI Architect · Enterprise Engineering Facilitator</p>
+            <p>
+              Practical enablement for teams adopting coding assistants, agentic delivery,
+              code modernization, and production-minded AI engineering. The goal is simple:
+              participants leave able to repeat the method inside their own systems.
+            </p>
+            <div className="facilitator-links">
+              <a className="button button-primary" href="https://deepak-y.com">Visit deepak-y.com <span aria-hidden="true">↗</span></a>
+              <span>English · Self-paced · Facilitated</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="closing shell">
+        <p className="eyebrow"><span /> Ready when your repository is</p>
+        <h2>Choose a mission.<br />Leave with evidence.</h2>
+        <a className="button button-primary" href="#workshops">Start a workshop <span aria-hidden="true">↘</span></a>
+      </section>
+
+      <footer className="site-footer">
+        <div className="shell footer-inner">
+          <div><strong>Engineering Workshop Studio</strong><span>© 2026 Deepak Yadav</span></div>
+          <p>Public learning material. Customer code and data stay in customer-controlled systems.</p>
+          <a href="https://deepak-y.com">deepak-y.com ↗</a>
+        </div>
+      </footer>
+    </main>
+  );
+}
