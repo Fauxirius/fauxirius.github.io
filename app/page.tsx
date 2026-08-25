@@ -128,7 +128,7 @@ export default function Home() {
           {workshops.map((workshop, index) => (
             <article className={`workshop-card ${index === 0 ? "workshop-card-featured" : ""}`} key={workshop.slug}>
               <div className="card-topline">
-                <span className={`status-pill ${workshop.release === "Available now" ? "status-live" : ""}`}>{workshop.release}</span>
+                <span className={`status-pill ${workshop.release === "Runnable preview" ? "status-live" : ""}`}>{workshop.release}</span>
                 <span>{workshop.duration}</span>
               </div>
               <p className="card-kicker">{workshop.kicker}</p>

@@ -32,6 +32,11 @@ export type Workshop = {
   tags: string[];
   source: string;
   sourceUrl?: string;
+  workspace?: {
+    path: string;
+    commands: string[];
+    expected: string;
+  };
   stages: WorkshopStage[];
   evidence: { title: string; description: string }[];
   providerActions: Record<ProviderId, string>;
@@ -88,9 +93,14 @@ export const workshops: Workshop[] = [
     difficulty: "Beginner → intermediate",
     stack: "Node.js / TypeScript",
     access: "Repository write",
-    release: "Available now",
+    release: "Runnable preview",
     tags: ["Plan", "Test", "Review", "Recover"],
     source: "Workshop-owned mini repository",
+    workspace: {
+      path: "labs/reliable-agent-loop/starter-system",
+      commands: ["npm install", "npm test", "npm run test:acceptance"],
+      expected: "Baseline green; acceptance red for the known missing loyalty rule.",
+    },
     stages: [
       { title: "Frame", eyebrow: "01 · INTENT", description: "Read the change request, identify observable behaviour, and turn ambiguity into acceptance criteria.", checkpoint: "A concise change contract with inclusions, exclusions, and acceptance checks." },
       { title: "Plan", eyebrow: "02 · CONTROL", description: "Inspect before editing. Identify affected files, risks, tests, and the smallest safe implementation sequence.", checkpoint: "A reviewable plan grounded in repository evidence." },

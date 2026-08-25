@@ -116,6 +116,21 @@ export default function WorkshopExperience({ workshop }: { workshop: Workshop })
             <div className="mission-rule"><span>Same mission</span><i /><span>Same evidence</span><i /><strong>Your selected agent</strong></div>
           </article>
 
+          {workshop.workspace ? (
+            <article className="workspace-card" aria-label="Runnable workshop package">
+              <div>
+                <p className="card-kicker">RUNNABLE WORKSPACE</p>
+                <h2>{workshop.workspace.path}</h2>
+                <p>{workshop.workspace.expected}</p>
+              </div>
+              <ol>
+                {workshop.workspace.commands.map((command, index) => (
+                  <li key={command}><span>0{index + 1}</span><code>{command}</code></li>
+                ))}
+              </ol>
+            </article>
+          ) : null}
+
           <div className="stage-selector" role="tablist" aria-label="Workshop stages">
             {workshop.stages.map((item, index) => (
               <button

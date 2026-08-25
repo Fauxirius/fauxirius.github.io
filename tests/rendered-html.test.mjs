@@ -29,6 +29,8 @@ test("renders the workshop studio landing page", async () => {
   assert.match(html, /GitHub Copilot/);
   assert.match(html, /Modernize an order-processing service/);
   assert.match(html, /Build a modernization change advisor/);
+  assert.match(html, /Runnable preview/);
+  assert.doesNotMatch(html, /Available now/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/);
 });
 
@@ -53,6 +55,16 @@ test("renders every workshop route with a self-service contract", async () => {
     assert.match(html, /Antigravity/);
     assert.match(html, /Copilot/);
   }
+});
+
+test("connects the reliable-loop journey to its runnable workspace", async () => {
+  const response = await render("/workshops/reliable-agent-loop");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /RUNNABLE WORKSPACE/);
+  assert.match(html, /labs\/reliable-agent-loop\/starter-system/);
+  assert.match(html, /npm run test:acceptance/);
+  assert.match(html, /Baseline green; acceptance red/);
 });
 
 test("ships without starter-only code", async () => {

@@ -314,6 +314,22 @@ code { padding: 3px 6px; border-radius: 3px; background: #e9ece6; color: #34423c
 .mission-rule { display: flex; align-items: center; color: var(--muted); font-family: var(--font-geist-mono), monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.05em; }
 .mission-rule i { width: 20px; height: 1px; margin: 0 10px; background: #b4b9b1; }
 .mission-rule strong { color: var(--green); }
+.workspace-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 30px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 22px 25px;
+  border: 1px solid #c9ccc5;
+  background: #e8ebe3;
+}
+.workspace-card h2 { margin: 7px 0 5px; font-family: var(--font-geist-mono), monospace; font-size: 13px; letter-spacing: -0.02em; }
+.workspace-card p:not(.card-kicker) { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.workspace-card ol { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.workspace-card li { display: grid; grid-template-columns: 20px 1fr; gap: 5px; align-items: center; }
+.workspace-card li > span { color: var(--muted); font-family: var(--font-geist-mono), monospace; font-size: 8px; }
+.workspace-card code { display: block; padding: 6px 8px; background: white; font-size: 9px; }
 .stage-selector { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 23px; border-block: 1px solid #bfc3bb; }
 .stage-selector button {
   min-height: 74px;
@@ -431,6 +447,7 @@ code { padding: 3px 6px; border-radius: 3px; background: #e9ece6; color: #34423c
   .footer-inner { grid-template-columns: 1fr; gap: 12px; padding-block: 28px; }
   .footer-inner p { text-align: left; }
   .workshop-title-grid { grid-template-columns: 1fr; gap: 35px; }
+  .workspace-card { grid-template-columns: 1fr; gap: 15px; }
   .workshop-meta-card { padding: 0; border-left: 0; border-top: 1px solid #bfc3bc; }
   .stage-selector { grid-template-columns: 1fr 1fr; }
   .stage-selector button:nth-child(2) { border-right: 0; }
