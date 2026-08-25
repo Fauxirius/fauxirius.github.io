@@ -4,6 +4,7 @@
 
 - Public GitHub username and repository name/URL.
 - Whether the package should be pushed directly or delivered ready-to-push.
+- Preferred Git author email, or confirmation to use your GitHub `noreply` address, before the local commits are pushed.
 - Confirmation of Apache-2.0 as the repository license.
 - deepak-y.com source repository, framework/CMS, host, deployment flow, and DNS owner.
 
