@@ -19,6 +19,9 @@ test("renders the workshop studio landing page", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
+  assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(response.headers.get("x-frame-options"), "DENY");
+  assert.match(response.headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/);
 
   const html = await response.text();
   assert.match(html, /Engineering Workshop Studio/);
@@ -27,9 +30,14 @@ test("renders the workshop studio landing page", async () => {
   assert.match(html, /Claude Code/);
   assert.match(html, /Antigravity \/ Gemini/);
   assert.match(html, /GitHub Copilot/);
+  assert.match(html, /Five ways to run it/);
+  assert.match(html, /MULTI-DAY/);
+  assert.match(html, /Skip to workshop catalogue/);
   assert.match(html, /Modernize an order-processing service/);
   assert.match(html, /Build a modernization change advisor/);
-  assert.match(html, /Runnable preview/);
+  assert.match(html, /Engineer a spec-driven product slice/);
+  assert.match(html, /Modernize a Spring owner-search boundary/);
+  assert.match(html, /Runnable v0\.2/);
   assert.doesNotMatch(html, /Available now/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/);
 });
@@ -37,7 +45,9 @@ test("renders the workshop studio landing page", async () => {
 test("renders every workshop route with a self-service contract", async () => {
   const routes = [
     "/workshops/reliable-agent-loop",
+    "/workshops/spec-driven-greenfield",
     "/workshops/modernization-dotnet",
+    "/workshops/modernization-java",
     "/workshops/customize-coding-agent",
     "/workshops/application-agent",
   ];
@@ -50,11 +60,47 @@ test("renders every workshop route with a self-service contract", async () => {
     assert.match(html, /Choose your coding agent/);
     assert.match(html, /COMPLETION EVIDENCE/);
     assert.match(html, /Customer-safe by design/);
+    assert.match(html, /SELF-SERVICE CONTRACT/);
+    assert.match(html, /Everything needed to start/);
+    assert.match(html, /PREFLIGHT/);
+    assert.match(html, /NON-NEGOTIABLE BOUNDARIES/);
+    assert.match(html, /RECOVERY ROUTE/);
+    assert.match(html, /FINAL VERIFICATION/);
+    assert.match(html, /Official .* guidance/);
+    assert.match(html, /role="tablist"/);
+    assert.match(html, /role="tabpanel"/);
     assert.match(html, /Codex/);
     assert.match(html, /Claude Code/);
     assert.match(html, /Antigravity/);
     assert.match(html, /Copilot/);
   }
+});
+
+test("publishes honest release and source boundaries", async () => {
+  const modernization = await (await render("/workshops/modernization-dotnet")).text();
+  assert.match(modernization, /Source adapter ready/);
+  assert.match(modernization, /fa81d0841c9198027f510da672a132c81ee033b8/);
+  assert.match(modernization, /evidence verifier explains which learner artifacts are still missing/i);
+
+  const applicationAgent = await (await render("/workshops/application-agent")).text();
+  assert.match(applicationAgent, /Runnable contract v0\.1/);
+  assert.match(applicationAgent, /uvx google-agents-cli/);
+  assert.match(applicationAgent, /read-only/);
+
+  const javaModernization = await (await render("/workshops/modernization-java")).text();
+  assert.match(javaModernization, /88e37c15cf6fc8490b01bc3e8e2c800cec1ac272/);
+  assert.match(javaModernization, /Apache-2\.0/);
+
+  const specDriven = await (await render("/workshops/spec-driven-greenfield")).text();
+  assert.match(specDriven, /Runnable v0\.1/);
+  assert.match(specDriven, /REQ-001/);
+});
+
+test("does not duplicate the site name in workshop metadata", async () => {
+  const response = await render("/workshops/reliable-agent-loop");
+  const html = await response.text();
+  assert.match(html, /<title>Reliable coding-agent loop \| Engineering Workshop Studio<\/title>/);
+  assert.doesNotMatch(html, /Engineering Workshop Studio \| Engineering Workshop Studio/);
 });
 
 test("connects the reliable-loop journey to its runnable workspace", async () => {

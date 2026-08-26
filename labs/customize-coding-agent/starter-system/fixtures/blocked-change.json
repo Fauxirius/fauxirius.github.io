@@ -1,0 +1,9 @@
+{
+  "id": "hard-coded-token",
+  "files": ["src/client.ts"],
+  "publicApiChanged": false,
+  "verificationUpdated": true,
+  "sensitivePatterns": ["api_token_assignment"],
+  "uncertainties": []
+}
+

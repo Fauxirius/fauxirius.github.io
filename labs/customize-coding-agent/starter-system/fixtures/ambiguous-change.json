@@ -1,0 +1,9 @@
+{
+  "id": "public-api-without-contract-proof",
+  "files": ["src/public-api.ts"],
+  "publicApiChanged": true,
+  "verificationUpdated": false,
+  "sensitivePatterns": [],
+  "uncertainties": ["consumer compatibility has not been assessed"]
+}
+

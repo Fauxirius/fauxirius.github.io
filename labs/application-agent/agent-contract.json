@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workshops.deepak-y.com/contracts/modernization-change-advisor-v1.json",
+  "title": "Modernization Change Advisor output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contractVersion", "caseId", "decision", "riskLevel", "findings", "evidenceRefs", "nextSafeAction", "humanOwner"],
+  "properties": {
+    "contractVersion": { "const": "1.0" },
+    "caseId": { "type": "string", "minLength": 1 },
+    "decision": { "enum": ["proceed", "human-review", "stop"] },
+    "riskLevel": { "enum": ["low", "medium", "high"] },
+    "findings": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "evidenceRefs": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "nextSafeAction": { "type": "string", "minLength": 1 },
+    "humanOwner": { "type": "string", "minLength": 1 }
+  }
+}
+

@@ -1,0 +1,14 @@
+{
+  "name": "spring-projects/spring-petclinic",
+  "url": "https://github.com/spring-projects/spring-petclinic.git",
+  "webUrl": "https://github.com/spring-projects/spring-petclinic",
+  "commit": "88e37c15cf6fc8490b01bc3e8e2c800cec1ac272",
+  "verifiedOn": "2026-08-26",
+  "license": "Apache-2.0",
+  "licenseFile": "license.txt",
+  "modulePath": "src/main/java/org/springframework/samples/petclinic/owner",
+  "testPath": "src/test/java/org/springframework/samples/petclinic/owner/OwnerControllerTests.java",
+  "buildCommand": "./mvnw test",
+  "upstreamPurpose": "Realistic public Spring Boot brownfield source with existing MVC characterization tests",
+  "workshopUse": "Provider-neutral assessment, characterization, one service-boundary extraction, and decision evidence"
+}

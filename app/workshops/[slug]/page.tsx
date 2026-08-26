@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const workshop = getWorkshop(slug);
   if (!workshop) return {};
   return {
-    title: `${workshop.shortTitle} | Engineering Workshop Studio`,
+    title: workshop.shortTitle,
     description: workshop.summary,
   };
 }

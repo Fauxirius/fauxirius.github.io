@@ -44,3 +44,8 @@ next-env.d.ts
 /work/
 **/work/*
 !**/work/.gitkeep
+**/.workshop-cache/
+
+# python
+__pycache__/
+*.py[cod]

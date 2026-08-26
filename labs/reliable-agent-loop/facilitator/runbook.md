@@ -44,3 +44,7 @@ Teach the evidence-backed engineering loop, not prompt memorization. Participant
 ## Pilot record
 
 Record setup time, first-plan time, first-green time, number of interventions, recovery success, completion evidence quality, and whether the participant can explain the method without provider terminology.
+
+## Technical smoke record
+
+Before a customer-ready release, record date, operating system, provider surface/version, setup result, baseline result, acceptance result, interaction result, completion time, tester, and linked evidence. A documentation review is not a smoke pass.

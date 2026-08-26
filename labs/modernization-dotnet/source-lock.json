@@ -1,0 +1,14 @@
+{
+  "name": "Azure-Samples/modernize-monolith-workshop",
+  "url": "https://github.com/Azure-Samples/modernize-monolith-workshop.git",
+  "webUrl": "https://github.com/Azure-Samples/modernize-monolith-workshop",
+  "commit": "fa81d0841c9198027f510da672a132c81ee033b8",
+  "verifiedOn": "2026-08-26",
+  "license": "MIT",
+  "licenseFile": "LICENSE.md",
+  "modulePath": "3-modernize-with-github-copilot/StartSample/src/eShopLite.StoreCore",
+  "solutionPath": "3-modernize-with-github-copilot/StartSample/eShopLite.sln",
+  "upstreamPurpose": "Realistic .NET modernization source and scenario reference",
+  "workshopUse": "Provider-neutral assessment, characterization, bounded change, and decision evidence"
+}
+

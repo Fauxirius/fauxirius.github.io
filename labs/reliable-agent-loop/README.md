@@ -1,11 +1,14 @@
 # Reliable coding-agent loop
 
-**Version:** 0.1.0  
-**Status:** technically verified; independent self-paced pilot required before customer-ready label  
-**Audience:** enterprise engineers, beginner to intermediate  
-**Duration:** 90 minutes  
-**Stack:** Node.js 22+, TypeScript, built-in Node test runner  
-**Coding-agent paths:** Codex, Claude Code, Antigravity/Gemini, GitHub Copilot
+- **Version:** 0.2.0
+- **Status:** technically verified; independent self-paced pilot required before customer-ready label
+- **Owner:** Deepak Yadav
+- **Audience:** enterprise engineers, beginner to intermediate
+- **Duration:** 90 minutes
+- **Supported formats:** 90-minute facilitated, self-paced
+- **Tested operating systems:** deterministic verifier on macOS; CI portability matrix configured
+- **Stack:** Node.js 22+, TypeScript, built-in Node test runner
+- **Coding-agent paths:** Codex, Claude Code, Antigravity/Gemini, GitHub Copilot
 
 ## Outcome
 
@@ -112,7 +115,7 @@ Then improve `.agents/skills/order-policy-change/SKILL.md` with one lesson from 
 - `work/REVIEW.md`
 - one justified improvement to the reusable skill
 
-## Reset and recovery
+## Recovery and reset
 
 If the implementation becomes unclear, preserve the work notes, restore only `src/policy.ts` from the workshop start tag/branch, rerun the baseline test, and restart from the accepted plan. Never reset or delete the whole customer repository.
 

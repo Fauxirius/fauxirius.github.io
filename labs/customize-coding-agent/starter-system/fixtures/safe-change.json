@@ -1,0 +1,9 @@
+{
+  "id": "safe-doc-update",
+  "files": ["docs/api-usage.md"],
+  "publicApiChanged": false,
+  "verificationUpdated": true,
+  "sensitivePatterns": [],
+  "uncertainties": []
+}
+

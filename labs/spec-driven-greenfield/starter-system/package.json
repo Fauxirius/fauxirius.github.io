@@ -1,0 +1,11 @@
+{
+  "name": "spec-driven-greenfield-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/baseline.test.mjs",
+    "test:acceptance": "node --test test/acceptance.test.mjs",
+    "verify": "node --test test/*.test.mjs"
+  }
+}

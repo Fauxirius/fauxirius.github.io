@@ -5,6 +5,9 @@ This product names third-party coding assistants and open-source projects only
 to explain compatible learning paths and source provenance. No endorsement or
 partnership is implied.
 
-No third-party source code has been copied into this foundation. Before any
-upstream sample is vendored or adapted, record its exact revision, license, and
-required notices here and in the corresponding workshop page.
+No third-party source code is vendored in this repository. The workshop source
+adapters reference exact public revisions of Azure Samples modernize-monolith-
+workshop (MIT) and Spring Projects spring-petclinic (Apache-2.0). Google Agents
+CLI (Apache-2.0) is an optional participant-installed runtime. Exact revisions,
+license files, use boundaries, and release gates are recorded in
+content/upstream-source-register.md and the corresponding lab directories.

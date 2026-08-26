@@ -1,0 +1,14 @@
+{
+  "name": "change-risk-customization-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/baseline.test.mjs",
+    "test:acceptance": "node --test test/acceptance.test.mjs",
+    "policy:check": "node scripts/change-policy.mjs",
+    "policy:fixtures": "node scripts/run-fixtures.mjs",
+    "verify": "npm test && npm run test:acceptance && npm run policy:fixtures"
+  }
+}
+

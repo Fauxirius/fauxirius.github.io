@@ -6,34 +6,40 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "dev": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext dev",
-    "build": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext build",
-    "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
-    "test": "npm run build && node --test tests/rendered-html.test.mjs && npm run test:lab:starter",
+    "dev": "node scripts/run-vinext.mjs dev",
+    "build": "node scripts/run-vinext.mjs build",
+    "start": "node scripts/run-vinext.mjs start",
+    "test": "npm run build && node --test tests/*.test.mjs && npm run test:labs",
+    "test:labs": "npm run test:lab:starter && npm run test:lab:spec-driven && npm run test:lab:customize && npm run test:lab:application-agent && npm run test:lab:modernization-dotnet && npm run test:lab:modernization-java",
     "test:lab:starter": "node labs/reliable-agent-loop/verification/verify-lab.mjs",
+    "test:lab:spec-driven": "node labs/spec-driven-greenfield/verification/verify-lab.mjs",
+    "test:lab:customize": "node labs/customize-coding-agent/verification/verify-lab.mjs",
+    "test:lab:application-agent": "node labs/application-agent/verification/verify-lab.mjs",
+    "test:lab:modernization-dotnet": "node labs/modernization-dotnet/verification/verify-lab.mjs",
+    "test:lab:modernization-java": "node labs/modernization-java/verification/verify-lab.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
   },
   "dependencies": {
-    "next": "16.2.6",
-    "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "next": "16.3.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.37.1",
+    "@cloudflare/vite-plugin": "1.54.0",
     "@tailwindcss/postcss": "4.2.1",
     "@types/node": "22.19.19",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "6.0.2",
-    "@vitejs/plugin-rsc": "0.5.26",
+    "@vitejs/plugin-rsc": "0.5.34",
     "eslint": "9.39.4",
     "eslint-config-next": "16.2.6",
-    "react-server-dom-webpack": "19.2.6",
+    "react-server-dom-webpack": "19.2.8",
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3",
-    "vinext": "0.0.50",
-    "vite": "8.0.13",
-    "wrangler": "4.92.0"
+    "vinext": "1.0.0-beta.8",
+    "vite": "8.2.2",
+    "wrangler": "4.126.0"
   },
   "type": "module"
 }

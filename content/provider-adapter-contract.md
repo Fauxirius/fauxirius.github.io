@@ -24,3 +24,5 @@ Provider adapters translate one shared workshop requirement into a provider-nati
 | GitHub Copilot | `.github/copilot-instructions.md` | prompt or Agent Skill | policies and tool approvals |
 
 Every provider-specific instruction must point to a shared lab stage and shared verification step. Provider-only features belong in a clearly labelled extension.
+
+The current evidence behind each native surface is maintained in [provider-source-register.md](provider-source-register.md). Every release must recheck that register and record the exact provider surface used during smoke testing.
