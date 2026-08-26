@@ -5,7 +5,7 @@ A public, provider-flexible workshop platform for enterprise engineering teams l
 ## Included in the current build
 
 - A responsive workshop catalogue and facilitator landing page.
-- Six workshop journeys: reliable coding-agent loop, spec-driven greenfield delivery, .NET modernization, Java/Spring modernization, coding-agent customization, and application-agent building.
+- Eight workshop journeys: context engineering, spec-driven greenfield and brownfield delivery, coding-agent customisation, agent solution delivery, Java/Spring modernisation, Figma to Code, and headless/autonomous workflows.
 - Persistent choice between OpenAI Codex, Anthropic Claude Code, Google Antigravity/Gemini, and GitHub Copilot.
 - Stage progress and completion-evidence tracking stored only in the participant’s browser.
 - Shared lab and provider-adapter contracts under `content/`.
@@ -31,16 +31,16 @@ npm run dev
 npm test
 ```
 
-This builds the site, renders every workshop route, verifies the self-service and repository-hygiene contracts, and runs all six lab verifiers. Model-backed agent evaluation and the .NET/Java implementation matrices remain explicit pilot gates because they require external accounts and platform-specific runtimes.
+This builds the site, renders every workshop route, verifies the self-service and repository-hygiene contracts, and runs the six runnable lab verifiers. Model-backed agent evaluation, design-system validation, headless execution, and the .NET/Java implementation matrices remain explicit pilot gates because they require external accounts and platform-specific runtimes.
 
 ## Release status
 
-- Reliable coding-agent loop: technically verified; independent learner pilot pending.
-- Customize a coding agent: technically verified; independent learner pilot pending.
-- Application agent: deterministic contract verified; model-backed Agents CLI pilot pending.
-- .NET modernization: public source lock and evidence adapter verified; Windows/.NET/provider smoke matrix pending.
-- Java/Spring modernization: public source lock and evidence adapter verified; upstream implementation/provider smoke matrix pending.
-- Spec-driven greenfield slice: deterministic starter/reference contract verified; independent learner/provider pilots pending.
+- Context engineering: technically verified through the reliable-loop lab; independent learner pilot pending.
+- Spec-driven greenfield and brownfield: deterministic contracts and evidence adapters verified; independent learner/provider pilots pending.
+- Coding-agent customisation: technically verified; independent learner pilot pending.
+- Agent solution delivery: deterministic contract verified; model-backed Agents CLI pilot pending.
+- Java/Spring modernisation: public source lock and evidence adapter verified; upstream implementation/provider smoke matrix pending.
+- Figma to Code and headless/autonomous workflows: portfolio contracts published; provider and implementation pilots pending.
 
 The authoritative checklist is [`RELEASE_READINESS.md`](./RELEASE_READINESS.md). It distinguishes the completed technical foundation from independent pilots, provider/OS smoke evidence, and publishing inputs still required before a global public release.
 

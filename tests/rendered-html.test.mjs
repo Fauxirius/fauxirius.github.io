@@ -33,10 +33,13 @@ test("renders the workshop studio landing page", async () => {
   assert.match(html, /Five ways to run it/);
   assert.match(html, /MULTI-DAY/);
   assert.match(html, /Skip to workshop catalogue/);
-  assert.match(html, /Modernize an order-processing service/);
-  assert.match(html, /Build a modernization change advisor/);
+  assert.match(html, /Context Engineering for Agentic Delivery/);
+  assert.match(html, /Spec-Driven Development: Brownfield/);
   assert.match(html, /Engineer a spec-driven product slice/);
-  assert.match(html, /Modernize a Spring owner-search boundary/);
+  assert.match(html, /Java and Spring Modernisation/);
+  assert.match(html, /Agent Solution Delivery from the Coding Assistant/);
+  assert.match(html, /Design Engineering: Figma to Code/);
+  assert.match(html, /Headless and Autonomous Agent Workflows/);
   assert.match(html, /Runnable v0\.2/);
   assert.doesNotMatch(html, /Available now/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/);
@@ -50,6 +53,8 @@ test("renders every workshop route with a self-service contract", async () => {
     "/workshops/modernization-java",
     "/workshops/customize-coding-agent",
     "/workshops/application-agent",
+    "/workshops/figma-to-code",
+    "/workshops/headless-autonomous-agent-workflows",
   ];
 
   for (const route of routes) {
@@ -99,7 +104,7 @@ test("publishes honest release and source boundaries", async () => {
 test("does not duplicate the site name in workshop metadata", async () => {
   const response = await render("/workshops/reliable-agent-loop");
   const html = await response.text();
-  assert.match(html, /<title>Reliable coding-agent loop \| Engineering Workshop Studio<\/title>/);
+  assert.match(html, /<title>Context engineering \| Engineering Workshop Studio<\/title>/);
   assert.doesNotMatch(html, /Engineering Workshop Studio \| Engineering Workshop Studio/);
 });
 
